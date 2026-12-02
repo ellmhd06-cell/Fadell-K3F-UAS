@@ -19,10 +19,10 @@ import {
   formatDuration,
   formatRupiah,
   formatTimeHHMM,
-  getInitials,
   getMonthDateRange,
   toDateKey,
 } from '../../utils/formatters';
+import { EmployeeAvatar } from '../EmployeeAvatar';
 import { PWAInstallButton } from '../PWAInstallButton';
 import { StarkBrandLogo } from '../StarkBrandLogo';
 import { SelfieCaptureModal } from './SelfieCaptureModal';
@@ -235,9 +235,14 @@ export const MobilePWAShell: React.FC = () => {
                     {essEmployee.positionTitle} · {essEmployee.employeeCode}
                   </p>
                 </div>
-                <div className="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center font-display text-sm font-bold">
-                  {getInitials(essEmployee.fullName)}
-                </div>
+                <EmployeeAvatar
+                  fullName={essEmployee.fullName}
+                  seedKey={essEmployee.employeeCode || essEmployee.id}
+                  avatarColor={essEmployee.avatarColor}
+                  sizeClass="w-11 h-11"
+                  roundedClass="rounded-2xl"
+                  ringClass="ring-2 ring-white/30"
+                />
               </div>
 
               <div className="mt-6">
@@ -714,12 +719,15 @@ export const MobilePWAShell: React.FC = () => {
             {/* Biodata Card */}
             <section className="lg:col-span-6 rounded-3xl bg-white border border-slate-200 p-6 space-y-5">
               <div className="flex items-center gap-4">
-                <div
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center font-display text-lg font-bold text-white shrink-0"
-                  style={{ backgroundColor: essEmployee.avatarColor || '#4F46E5' }}
-                >
-                  {getInitials(essEmployee.fullName)}
-                </div>
+                <EmployeeAvatar
+                  fullName={essEmployee.fullName}
+                  seedKey={essEmployee.employeeCode || essEmployee.id}
+                  avatarColor={essEmployee.avatarColor}
+                  sizeClass="w-16 h-16"
+                  roundedClass="rounded-2xl"
+                  textClass="text-lg"
+                  ringClass="ring-1 ring-slate-200"
+                />
                 <div className="min-w-0">
                   <h2 className="font-display text-lg font-bold text-slate-900 truncate">
                     {essEmployee.fullName}

@@ -10,7 +10,7 @@ import {
   Smartphone,
 } from 'lucide-react';
 import { useHRM } from '../context/HRMContext';
-import { getInitials } from '../utils/formatters';
+import { EmployeeAvatar } from './EmployeeAvatar';
 import { PWAInstallButton } from './PWAInstallButton';
 import { StarkBrandLogo } from './StarkBrandLogo';
 
@@ -211,12 +211,13 @@ export const LoginGateway: React.FC = () => {
                           className="w-full text-left rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-indigo-50/70 hover:border-indigo-300 px-3 py-2.5 transition-colors cursor-pointer flex items-center justify-between gap-3"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <div
-                              className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold text-white shrink-0"
-                              style={{ backgroundColor: emp.avatarColor || '#4F46E5' }}
-                            >
-                              {getInitials(emp.fullName)}
-                            </div>
+                            <EmployeeAvatar
+                              fullName={emp.fullName}
+                              seedKey={emp.employeeCode || emp.id}
+                              avatarColor={emp.avatarColor}
+                              sizeClass="w-9 h-9"
+                              roundedClass="rounded-xl"
+                            />
                             <div className="min-w-0">
                               <p className="text-xs font-bold text-slate-900 truncate">
                                 {emp.fullName} · {emp.positionTitle}

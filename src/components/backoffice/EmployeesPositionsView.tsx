@@ -12,7 +12,8 @@ import {
 } from 'lucide-react';
 import { useHRM } from '../../context/HRMContext';
 import { Employee, Position } from '../../types/hrm';
-import { formatDisplayDate, formatRupiah, getInitials, toDateKey } from '../../utils/formatters';
+import { formatDisplayDate, formatRupiah, toDateKey } from '../../utils/formatters';
+import { EmployeeAvatar } from '../EmployeeAvatar';
 
 export const EmployeesPositionsView: React.FC = () => {
   const {
@@ -295,12 +296,13 @@ export const EmployeesPositionsView: React.FC = () => {
                       <tr key={emp.id} className="hover:bg-slate-50/80 transition-colors">
                         <td className="py-3 px-4">
                           <div className="flex items-center gap-3">
-                            <div
-                              className="w-9 h-9 rounded-xl flex items-center justify-center text-xs font-bold text-white shrink-0"
-                              style={{ backgroundColor: emp.avatarColor || '#4F46E5' }}
-                            >
-                              {getInitials(emp.fullName)}
-                            </div>
+                            <EmployeeAvatar
+                              fullName={emp.fullName}
+                              seedKey={emp.employeeCode || emp.id}
+                              avatarColor={emp.avatarColor}
+                              sizeClass="w-10 h-10"
+                              roundedClass="rounded-xl"
+                            />
                             <div className="min-w-0">
                               <p className="font-semibold text-slate-900 truncate">{emp.fullName}</p>
                               <p className="text-xs text-slate-500 font-mono tabular-nums">
@@ -459,6 +461,24 @@ export const EmployeesPositionsView: React.FC = () => {
             </div>
 
             <form onSubmit={handleSaveEmployee} className="p-6 space-y-4 overflow-y-auto">
+              <div className="flex items-center gap-3.5 rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <EmployeeAvatar
+                  fullName={empForm.fullName || 'Karyawan Baru'}
+                  seedKey={empForm.employeeCode || empForm.fullName}
+                  avatarColor={editingEmp?.avatarColor}
+                  sizeClass="w-12 h-12"
+                  roundedClass="rounded-xl"
+                />
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-slate-900 truncate">
+                    {empForm.fullName.trim() || 'Pratinjau Foto Profil Karyawan'}
+                  </p>
+                  <p className="text-[11px] text-slate-500 leading-snug">
+                    Foto profil studio dipilih otomatis sesuai nama karyawan.
+                  </p>
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">Kode Karyawan</label>
