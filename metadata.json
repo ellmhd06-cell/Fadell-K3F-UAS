@@ -1,0 +1,6 @@
+{
+  "name": "STARK Industries HRM",
+  "description": "Sistem Manajemen SDM Terpadu STARK Industries dengan Panel Backoffice Manajemen dan Mobile PWA Employee Self-Service berbasis Firebase Firestore.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

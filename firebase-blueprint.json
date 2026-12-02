@@ -1,0 +1,177 @@
+{
+  "entities": {
+    "Position": {
+      "title": "Position",
+      "description": "Job position and base daily salary rate in STARK Industries",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "defaultDailyRate": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "title", "department", "defaultDailyRate", "createdAt", "updatedAt"]
+    },
+    "WorkSchedule": {
+      "title": "WorkSchedule",
+      "description": "Company working days and shift hours configuration",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "activeDays": { "type": "array" },
+        "clockInTime": { "type": "string", "minLength": 5, "maxLength": 5, "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "clockOutTime": { "type": "string", "minLength": 5, "maxLength": 5, "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "lateToleranceMinutes": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "activeDays", "clockInTime", "clockOutTime", "lateToleranceMinutes", "updatedAt"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "STARK Industries employee profile, ESS login credentials, and daily salary rate",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeCode": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "essPassword": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "positionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "positionTitle": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "dailyRate": { "type": "number" },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "joinDate": { "type": "string", "minLength": 11, "maxLength": 11, "pattern": "^[0-3][0-9]-[A-Za-z]{3}-[0-9]{4}$" },
+        "status": { "type": "string", "enum": ["Aktif", "Nonaktif"] },
+        "avatarColor": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "employeeCode", "fullName", "email", "essPassword", "positionId", "positionTitle", "department", "dailyRate", "phone", "joinDate", "status", "avatarColor", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily clock-in and clock-out attendance record with compressed selfie photos",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "employeeName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "dateKey": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "displayDate": { "type": "string", "minLength": 11, "maxLength": 11, "pattern": "^[0-3][0-9]-[A-Za-z]{3}-[0-9]{4}$" },
+        "clockInTime": { "type": "string", "minLength": 5, "maxLength": 5, "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+        "clockOutTime": { "type": "string", "maxLength": 5 },
+        "clockInPhoto": { "type": "string", "minLength": 20, "maxLength": 300000 },
+        "clockOutPhoto": { "type": "string", "maxLength": 300000 },
+        "workMinutes": { "type": "number" },
+        "status": { "type": "string", "enum": ["Hadir", "Terlambat"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "employeeId", "employeeEmail", "employeeName", "department", "dateKey", "displayDate", "clockInTime", "clockInPhoto", "workMinutes", "status", "createdAt", "updatedAt"]
+    },
+    "LeaveRequest": {
+      "title": "LeaveRequest",
+      "description": "Employee leave request with Backoffice approval workflow",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "employeeName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "leaveType": { "type": "string", "enum": ["Cuti Tahunan", "Sakit", "Izin Khusus"] },
+        "startDate": { "type": "string", "minLength": 11, "maxLength": 11, "pattern": "^[0-3][0-9]-[A-Za-z]{3}-[0-9]{4}$" },
+        "endDate": { "type": "string", "minLength": 11, "maxLength": 11, "pattern": "^[0-3][0-9]-[A-Za-z]{3}-[0-9]{4}$" },
+        "totalDays": { "type": "number" },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["Menunggu", "Disetujui", "Ditolak"] },
+        "reviewedBy": { "type": "string", "maxLength": 120 },
+        "reviewNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "employeeId", "employeeEmail", "employeeName", "department", "leaveType", "startDate", "endDate", "totalDays", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "PayrollRecord": {
+      "title": "PayrollRecord",
+      "description": "Daily attendance-based payroll payout record per employee and period",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "employeeName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "positionTitle": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "periodStart": { "type": "string", "minLength": 11, "maxLength": 11, "pattern": "^[0-3][0-9]-[A-Za-z]{3}-[0-9]{4}$" },
+        "periodEnd": { "type": "string", "minLength": 11, "maxLength": 11, "pattern": "^[0-3][0-9]-[A-Za-z]{3}-[0-9]{4}$" },
+        "dailyRate": { "type": "number" },
+        "daysWorked": { "type": "number" },
+        "totalPay": { "type": "number" },
+        "status": { "type": "string", "enum": ["Draft", "Dibayarkan"] },
+        "paidAt": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "employeeId", "employeeEmail", "employeeName", "positionTitle", "periodStart", "periodEnd", "dailyRate", "daysWorked", "totalPay", "status", "createdAt", "updatedAt"]
+    },
+    "PushNotification": {
+      "title": "PushNotification",
+      "description": "Real-time notification dispatched to employee devices on leave approval",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 4, "maxLength": 400 },
+        "type": { "type": "string", "enum": ["leave_approved", "leave_rejected", "payroll_paid"] },
+        "relatedId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "employeeId", "employeeEmail", "title", "message", "type", "relatedId", "isRead", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/positions/{positionId}": {
+      "schema": { "$ref": "#/entities/Position" },
+      "description": "Job positions and base daily salary rates"
+    },
+    "/workSchedule/{scheduleId}": {
+      "schema": { "$ref": "#/entities/WorkSchedule" },
+      "description": "Active work days and shift hours configuration"
+    },
+    "/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Employees, ESS email/password credentials, and daily salary rates"
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily clock-in/clock-out attendance logs with selfie thumbnails"
+    },
+    "/leaveRequests/{leaveId}": {
+      "schema": { "$ref": "#/entities/LeaveRequest" },
+      "description": "Employee leave requests and Backoffice approval statuses"
+    },
+    "/payrollRecords/{payrollId}": {
+      "schema": { "$ref": "#/entities/PayrollRecord" },
+      "description": "Calculated daily payroll payouts"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/PushNotification" },
+      "description": "Real-time push notifications for leave approvals and payroll"
+    }
+  }
+}
